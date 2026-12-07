@@ -18,7 +18,7 @@ from pathlib import Path
 from gonogo import db as store
 from gonogo.impact import impact, reason
 from gonogo.queries import run
-from gonogo.verdict import CITE_HOPS, verdicts
+from gonogo.verdict import CITE_HOPS, current_run, verdicts
 
 STATE_CYPHER = f"""
 MATCH (p:Part)-[:SATISFIES]->(r:Requirement)
@@ -109,7 +109,11 @@ def check(base_db, head_db, changed_files: list[str] | None = None) -> tuple[dic
             blocking.append(f"new requirement without an own citing test case, in a component that cites requirements: {i}")
         else:
             warnings.append(f"new requirement without an own citing test case (component does not use REQUIREMENT()): {i}")
-    imp = impact(head_db, files=changed_files or [])
+    head_run = current_run(head_db)
+    rows = verdicts(head_db, head_run) if head_run and changed_files else []
+    imp = impact(head_db, files=changed_files or [], verdict_rows=rows)
+    if head_run is None:
+        imp["go_pending_rerun"] = None
     md = render_check(d, blocking, imp, changed_files or [], warnings)
     return {"diff": d, "blocking": blocking, "warnings": warnings, "impact": imp}, md, (1 if blocking else 0)
 
@@ -126,9 +130,11 @@ def render_check(d: dict, blocking: list[str], imp: dict, files: list[str], warn
     if warnings:
         lines += ["### Warnings", ""] + [f"- {x}" for x in warnings] + [""]
     if files:
+        pending = imp["go_pending_rerun"]
+        count = len(pending) if pending is not None else "not computed, the head graph has no CI results"
         lines += [f"### Unit tests to re-run for {len(files)} changed file(s)", "",
                   f"{imp['test_cases']} test cases in {len(imp['rerun'])} components "
-                  f"(GO today and pending re-run: {len(imp['go_pending_rerun'])}).", ""]
+                  f"(GO today and pending re-run: {count}).", ""]
         lines += [f"- `{r['component']}`: {r['test_cases']} cases"
                   + ("" if r["changed_directly"] else f" ({reason(r)})") for r in imp["rerun"][:25]]
         if len(imp["rerun"]) > 25:

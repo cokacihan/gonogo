@@ -8,7 +8,7 @@ Base `acaa3fbec0` → head `9a4d173b7e`. Requirements 301 → 302; cited by own 
 
 ### Unit tests to re-run for 5 changed file(s)
 
-11 test cases in 1 components (GO today and pending re-run: 0).
+11 test cases in 1 components (GO today and pending re-run: not computed, the head graph has no CI results).
 
 - `Svc/Ccsds/SpacePacketDeframer`: 11 cases
 

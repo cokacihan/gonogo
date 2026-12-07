@@ -45905,6 +45905,21 @@
     "unknown_citations": []
    },
    {
+    "id": "Svc/TlmPacketizer::fn:configuredTelemetryGroupsTests",
+    "name": "configuredTelemetryGroupsTests",
+    "component": "Svc/TlmPacketizer",
+    "files": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp"
+    ],
+    "at": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp:1041"
+    ],
+    "vocab": "assert back begin buffer cast chang clear com command component configur configurabl configuration control descriptor disabl dispatch enabl end every find from group gtest history ignor index invok level limit list logic maximum minimum never number numeric out packet packetiz packetizer pkt port push rate recv reset run section send ser serializ set size skip stat stock svc telemetry test tester time tlmpacketizer trial type vector",
+    "vocab_doc": "",
+    "text": "Test helper configured telemetry groups tests of Svc/TlmPacketizer",
+    "unknown_citations": []
+   },
+   {
     "id": "Svc/TlmPacketizer::fn:connectPorts",
     "name": "connectPorts",
     "component": "Svc/TlmPacketizer",
@@ -46063,6 +46078,21 @@
     "unknown_citations": []
    },
    {
+    "id": "Svc/TlmPacketizer::fn:getChannelValueTest",
+    "name": "getChannelValueTest",
+    "component": "Svc/TlmPacketizer",
+    "files": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp"
+    ],
+    "at": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp:986"
+    ],
+    "vocab": "assert back buffer cast channel component configuration deserializ from get ignor invalid invok length list packet packetizer read recv serializ set size stock telemetry test tester time val valid valu",
+    "vocab_doc": "",
+    "text": "Test helper get channel value test of Svc/TlmPacketizer",
+    "unknown_citations": []
+   },
+   {
     "id": "Svc/TlmPacketizer::fn:getPacketConfigTest",
     "name": "getPacketConfigTest",
     "component": "Svc/TlmPacketizer",
@@ -46105,6 +46135,21 @@
     "vocab": "alway assert cast clear command component config configur configurabl configuration dispatch error event get group history maximum never opcod packetizer respons section send set size stat stock svc telemetry test tester tlmpacketizer validation",
     "vocab_doc": "",
     "text": "Test helper group send command test of Svc/TlmPacketizer",
+    "unknown_citations": []
+   },
+   {
+    "id": "Svc/TlmPacketizer::fn:ignoreTest",
+    "name": "ignoreTest",
+    "component": "Svc/TlmPacketizer",
+    "files": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp"
+    ],
+    "at": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp:624"
+    ],
+    "vocab": "add assert buffer cast clear com component configuration descriptor dispatch from history ignor index invok limit list maximum number numeric packet packetiz packetizer pkt port recv reset run section send ser serializ set size stock svc telemetry test tester time type",
+    "vocab_doc": "",
+    "text": "Test helper ignore test of Svc/TlmPacketizer",
     "unknown_citations": []
    },
    {
@@ -46183,6 +46228,21 @@
     "unknown_citations": []
    },
    {
+    "id": "Svc/TlmPacketizer::fn:nonPacketizedChannelTest",
+    "name": "nonPacketizedChannelTest",
+    "component": "Svc/TlmPacketizer",
+    "files": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp"
+    ],
+    "at": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp:942"
+    ],
+    "vocab": "assert buffer channel check clear component configuration event ignor invok list maximum miss non packet packetiz packetizer recv set size stock telemetry test tester time tlmpacketizer type",
+    "vocab_doc": "",
+    "text": "Test helper non packetized channel test of Svc/TlmPacketizer",
+    "unknown_citations": []
+   },
+   {
     "id": "Svc/TlmPacketizer::fn:nullChannelListTest",
     "name": "nullChannelListTest",
     "component": "Svc/TlmPacketizer",
@@ -46255,6 +46315,21 @@
     "vocab": "assert channel command component configuration counter dispatch fill from group ignor invok list never number out packet packetizer per pkt port realtim record reset run section send set size stat stock svc telemetry test tester time",
     "vocab_doc": "",
     "text": "Test helper per packet override test of Svc/TlmPacketizer",
+    "unknown_citations": []
+   },
+   {
+    "id": "Svc/TlmPacketizer::fn:pingTest",
+    "name": "pingTest",
+    "component": "Svc/TlmPacketizer",
+    "files": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp"
+    ],
+    "at": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp:973"
+    ],
+    "vocab": "assert cast clear component configuration dispatch from history ignor invok list out packet packetizer ping port set size stock telemetry test tester",
+    "vocab_doc": "",
+    "text": "Test helper ping test of Svc/TlmPacketizer",
     "unknown_citations": []
    },
    {
@@ -46363,6 +46438,21 @@
     "unknown_citations": []
    },
    {
+    "id": "Svc/TlmPacketizer::fn:sendManualPacketTest",
+    "name": "sendManualPacketTest",
+    "component": "Svc/TlmPacketizer",
+    "files": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp"
+    ],
+    "at": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp:696"
+    ],
+    "vocab": "assert base buffer cast clear com command component configuration descriptor dispatch error event found from history ignor index invok limit list manual maximum not number numeric opcod packet packetiz packetizer pkt port recv reset respons run section send sent ser serializ set size stock svc telemetry test tester time type validation",
+    "vocab_doc": "",
+    "text": "Test helper send manual packet test of Svc/TlmPacketizer",
+    "unknown_citations": []
+   },
+   {
     "id": "Svc/TlmPacketizer::fn:sendOverride",
     "name": "sendOverride",
     "component": "Svc/TlmPacketizer",
@@ -46440,6 +46530,21 @@
     "unknown_citations": []
    },
    {
+    "id": "Svc/TlmPacketizer::fn:setPacketLevelTest",
+    "name": "setPacketLevelTest",
+    "component": "Svc/TlmPacketizer",
+    "files": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp"
+    ],
+    "at": [
+     "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp:832"
+    ],
+    "vocab": "assert buffer cast clear com command component config configuration descriptor dispatch event from group history ignor invok level limit list maximum numeric packet packetiz packetizer pkt port recv reset run send ser serializ set size stock telemetry test tester time type",
+    "vocab_doc": "",
+    "text": "Test helper set packet level test of Svc/TlmPacketizer",
+    "unknown_citations": []
+   },
+   {
     "id": "Svc/TlmPacketizer::fn:staleParameterShapeTest",
     "name": "staleParameterShapeTest",
     "component": "Svc/TlmPacketizer",
@@ -46496,7 +46601,7 @@
     "at": [
      "Svc/TlmPacketizer/test/ut/TlmPacketizerTester.cpp:266"
     ],
-    "vocab": "add assert buffer cast clear com component configurabl configuration descriptor dispatch from group history ignor index invok limit list maximum number numeric out packet packetiz packetizer pkt port recv reset run section send ser serializ set size stock svc telemetry test tester time tlmpacketizer trial type updat",
+    "vocab": "add assert buffer cast clear com component configuration descriptor dispatch from history ignor index invok limit list maximum number numeric packet packetiz packetizer pkt port recv reset run section send ser serializ set size stock svc telemetry test tester time type updat",
     "vocab_doc": "",
     "text": "Test helper update packets test of Svc/TlmPacketizer",
     "unknown_citations": []
@@ -131850,6 +131955,16 @@
    "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
   },
   {
+   "src": "Svc/TlmPacketizer::fn:configuredTelemetryGroupsTests",
+   "type": "TESTS",
+   "dst": "Svc/TlmPacketizer"
+  },
+  {
+   "src": "Svc/TlmPacketizer::fn:configuredTelemetryGroupsTests",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
+  },
+  {
    "src": "Svc/TlmPacketizer::fn:connectPorts",
    "type": "TESTS",
    "dst": "Svc/TlmPacketizer"
@@ -131920,6 +132035,16 @@
    "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
   },
   {
+   "src": "Svc/TlmPacketizer::fn:getChannelValueTest",
+   "type": "TESTS",
+   "dst": "Svc/TlmPacketizer"
+  },
+  {
+   "src": "Svc/TlmPacketizer::fn:getChannelValueTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
+  },
+  {
    "src": "Svc/TlmPacketizer::fn:getPacketConfigTest",
    "type": "TESTS",
    "dst": "Svc/TlmPacketizer"
@@ -131956,6 +132081,16 @@
   },
   {
    "src": "Svc/TlmPacketizer::fn:groupSendCommandTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
+  },
+  {
+   "src": "Svc/TlmPacketizer::fn:ignoreTest",
+   "type": "TESTS",
+   "dst": "Svc/TlmPacketizer"
+  },
+  {
+   "src": "Svc/TlmPacketizer::fn:ignoreTest",
    "type": "CALLS",
    "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
   },
@@ -132010,6 +132145,16 @@
    "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
   },
   {
+   "src": "Svc/TlmPacketizer::fn:nonPacketizedChannelTest",
+   "type": "TESTS",
+   "dst": "Svc/TlmPacketizer"
+  },
+  {
+   "src": "Svc/TlmPacketizer::fn:nonPacketizedChannelTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
+  },
+  {
    "src": "Svc/TlmPacketizer::fn:nullChannelListTest",
    "type": "TESTS",
    "dst": "Svc/TlmPacketizer"
@@ -132071,6 +132216,16 @@
   },
   {
    "src": "Svc/TlmPacketizer::fn:perPacketOverrideTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
+  },
+  {
+   "src": "Svc/TlmPacketizer::fn:pingTest",
+   "type": "TESTS",
+   "dst": "Svc/TlmPacketizer"
+  },
+  {
+   "src": "Svc/TlmPacketizer::fn:pingTest",
    "type": "CALLS",
    "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
   },
@@ -132135,6 +132290,16 @@
    "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
   },
   {
+   "src": "Svc/TlmPacketizer::fn:sendManualPacketTest",
+   "type": "TESTS",
+   "dst": "Svc/TlmPacketizer"
+  },
+  {
+   "src": "Svc/TlmPacketizer::fn:sendManualPacketTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
+  },
+  {
    "src": "Svc/TlmPacketizer::fn:sendOverride",
    "type": "TESTS",
    "dst": "Svc/TlmPacketizer"
@@ -132186,6 +132351,16 @@
   },
   {
    "src": "Svc/TlmPacketizer::fn:setLevelInvalidTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
+  },
+  {
+   "src": "Svc/TlmPacketizer::fn:setPacketLevelTest",
+   "type": "TESTS",
+   "dst": "Svc/TlmPacketizer"
+  },
+  {
+   "src": "Svc/TlmPacketizer::fn:setPacketLevelTest",
    "type": "CALLS",
    "dst": "Svc/TlmPacketizer::fn:stockConfiguration"
   },
@@ -132265,9 +132440,19 @@
    "dst": "Svc/TlmPacketizer"
   },
   {
+   "src": "Svc/TlmPacketizer::TestNominal.PingTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:pingTest"
+  },
+  {
    "src": "Svc/TlmPacketizer::TestNominal.IgnoredChannelTest",
    "type": "TESTS",
    "dst": "Svc/TlmPacketizer"
+  },
+  {
+   "src": "Svc/TlmPacketizer::TestNominal.IgnoredChannelTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:ignoreTest"
   },
   {
    "src": "Svc/TlmPacketizer::TestNominal.SendPacketTest",
@@ -132275,14 +132460,29 @@
    "dst": "Svc/TlmPacketizer"
   },
   {
+   "src": "Svc/TlmPacketizer::TestNominal.SendPacketTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:sendManualPacketTest"
+  },
+  {
    "src": "Svc/TlmPacketizer::TestNominal.SetPacketLevelTest",
    "type": "TESTS",
    "dst": "Svc/TlmPacketizer"
   },
   {
+   "src": "Svc/TlmPacketizer::TestNominal.SetPacketLevelTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:setPacketLevelTest"
+  },
+  {
    "src": "Svc/TlmPacketizer::TestOffNominal.NonPacketizedChannelTest",
    "type": "TESTS",
    "dst": "Svc/TlmPacketizer"
+  },
+  {
+   "src": "Svc/TlmPacketizer::TestOffNominal.NonPacketizedChannelTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:nonPacketizedChannelTest"
   },
   {
    "src": "Svc/TlmPacketizer::TestOffNominal.SetLevelInvalidTest",
@@ -132380,9 +132580,19 @@
    "dst": "Svc/TlmPacketizer"
   },
   {
+   "src": "Svc/TlmPacketizer::TestNominal.TlmGetTest",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:getChannelValueTest"
+  },
+  {
    "src": "Svc/TlmPacketizer::TestNominal.configuredTelemetryGroupsTests",
    "type": "TESTS",
    "dst": "Svc/TlmPacketizer"
+  },
+  {
+   "src": "Svc/TlmPacketizer::TestNominal.configuredTelemetryGroupsTests",
+   "type": "CALLS",
+   "dst": "Svc/TlmPacketizer::fn:configuredTelemetryGroupsTests"
   },
   {
    "src": "Svc/TlmPacketizer::TestNominal.advancedControlGroupTests",

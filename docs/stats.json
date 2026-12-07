@@ -7,10 +7,10 @@
   "port_types": 72,
   "instances": 49,
   "connections": 93,
-  "relationships": 13803,
+  "relationships": 13824,
   "requirements_cited": 154,
-  "test_functions": 2230,
-  "calls": 5318,
+  "test_functions": 2237,
+  "calls": 5332,
   "max_citation_hops": 4
  },
  "ci_run": {
@@ -22,7 +22,7 @@
   "skipped": 16,
   "failed": 0,
   "mapped": 2066,
-  "unmapped": 599,
+  "unmapped": 598,
   "citing_cases": 393,
   "citing_cases_ran": 393
  },
@@ -214,7 +214,7 @@
    }
   ]
  },
- "store_dir_bytes": 1368542,
+ "store_dir_bytes": 1369912,
  "releases": [
   {
    "tag": "v3.4.0",
@@ -400,7 +400,7 @@
   "components": 25,
   "median_candidate_sites": 37,
   "median_candidate_cases": 13,
-  "seconds": 101.0,
+  "seconds": 107.4,
   "description_overlap": {
    "answer": {
     "n": 453,
@@ -418,13 +418,13 @@
     "hit@1": 0.43666666666666665,
     "hit@3": 0.6533333333333333,
     "hit@5": 0.7333333333333333,
-    "mrr": 0.5641099923165463
+    "mrr": 0.5641091783157324
    },
    "identifiers": {
     "hit@1": 0.19,
     "hit@3": 0.38666666666666666,
     "hit@5": 0.5266666666666666,
-    "mrr": 0.3403718837625578
+    "mrr": 0.34034790773858176
    },
    "random": {
     "hit@1": 0.07301622033936751,
@@ -460,7 +460,7 @@
    }
   }
  },
- "closed_loop": "## Closing the loop on nasa/fprime#5170\n\nGate on the merged PR: **FAIL** (2 blocking). `gonogo suggest` proposed:\n\n- `TLC-005` (The `Svc::TlmChan` component shall limit the number of telemetry entries processed per `Run` invocation to `TLMCHAN_MAX_ENTRIES_PER_RUN`): `REQUIREMENT(\"TLC-005\");` in TEST `TlmChanTest.ProcGuardTest` (Svc/TlmChan/test/ut/TlmChanMain.cpp:51); next candidates: `dumpHash`, `runHashSizeIdentification`\n- `TLC-006` (The `Svc::TlmChan` component shall emit a `WARNING_HI` event when the per-run processing cap is reached): `REQUIREMENT(\"TLC-006\");` in function `checkGuardEvent` (Svc/TlmChan/test/ut/TlmChanTester.cpp:306); next candidates: `runProcGuard`, `TlmChanTest.ProcGuardTest`\n\nWith these 2 lines ([patch](pr5170-suggested.patch)) the same gate against the same base says **PASS**:\n\n## GoNoGo traceability gate: **PASS**\n\nBase `d833799941` \u2192 head `bf71d97e6c`. Requirements 299 \u2192 301; cited by own tests 48 \u2192 50.\n\n### Unit tests to re-run for 12 changed file(s)\n\n11 test cases in 1 components (GO today and pending re-run: 0).\n\n- `Svc/TlmChan`: 11 cases\n\nDeployment connections to review (integration, not unit tests): 2\n\n### Changes (informational)\n\n- requirements added 2, removed 0, text changed 0, methods changed 0\n- new requirements cited by an own test: 2 of 2\n- existing requirements: own citation gained 0, lost 0\n- port uses added 3, removed 0\n- findings resolved: unknown_citations 0, duplicate_ids 0, cross_component 0\n\n_GoNoGo reports traceability evidence from repository text; it is decision support, not a flight-readiness authority._\n",
+ "closed_loop": "## Closing the loop on nasa/fprime#5170\n\nGate on the merged PR: **FAIL** (2 blocking). `gonogo suggest` proposed:\n\n- `TLC-005` (The `Svc::TlmChan` component shall limit the number of telemetry entries processed per `Run` invocation to `TLMCHAN_MAX_ENTRIES_PER_RUN`): `REQUIREMENT(\"TLC-005\");` in TEST `TlmChanTest.ProcGuardTest` (Svc/TlmChan/test/ut/TlmChanMain.cpp:51); next candidates: `dumpHash`, `runHashSizeIdentification`\n- `TLC-006` (The `Svc::TlmChan` component shall emit a `WARNING_HI` event when the per-run processing cap is reached): `REQUIREMENT(\"TLC-006\");` in function `checkGuardEvent` (Svc/TlmChan/test/ut/TlmChanTester.cpp:306); next candidates: `runProcGuard`, `TlmChanTest.ProcGuardTest`\n\nWith these 2 lines ([patch](pr5170-suggested.patch)) the same gate against the same base says **PASS**:\n\n## GoNoGo traceability gate: **PASS**\n\nBase `d833799941` \u2192 head `bf71d97e6c`. Requirements 299 \u2192 301; cited by own tests 48 \u2192 50.\n\n### Unit tests to re-run for 12 changed file(s)\n\n11 test cases in 1 components (GO today and pending re-run: not computed, the head graph has no CI results).\n\n- `Svc/TlmChan`: 11 cases\n\nDeployment connections to review (integration, not unit tests): 2\n\n### Changes (informational)\n\n- requirements added 2, removed 0, text changed 0, methods changed 0\n- new requirements cited by an own test: 2 of 2\n- existing requirements: own citation gained 0, lost 0\n- port uses added 3, removed 0\n- findings resolved: unknown_citations 0, duplicate_ids 0, cross_component 0\n\n_GoNoGo reports traceability evidence from repository text; it is decision support, not a flight-readiness authority._\n",
  "suggest_heldout": {
   "new": "6fff089e8e2035307105cad4b28631eea1552ff6",
   "releases": [

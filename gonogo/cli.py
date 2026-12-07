@@ -166,7 +166,8 @@ def cmd_suggest(args) -> int:
         print(f"    {s['score']:5.1f}  {s['kind']:<8} {s['name']:<36} {c(', '.join(s['at']), 'dim')}")
     print("  test cases that execute it (call graph):")
     for t in res["cases"]:
-        print(f"    {t['best']:5.1f}  {t['gtest_filter']:<44} {t['status']:<8} {c('via ' + ' -> '.join(t['via']), 'dim')}")
+        matched = c("matched: " + ", ".join(t["via"]), "dim")
+        print(f"    {t['best']:5.1f}  {t['gtest_filter']:<44} {t['status']:<8} {matched}")
     print()
     print(f"  suggested edit: {res['edit']}")
     print(c("  A suggestion is not evidence: the verdict turns GO only when the line is written and the test passes in CI.",

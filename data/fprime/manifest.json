@@ -1,29 +1,29 @@
 {
   "format_version": 5,
-  "next_node_id": 6151,
-  "next_rel_id": 15869,
+  "next_node_id": 6158,
+  "next_rel_id": 15890,
   "checkpoint_lsn": 40,
   "commit_ts": 40,
   "node_parts": [
     {
-      "path": "nodes/0-262144-af8cebf279c729494106a4902267ae63.parquet",
+      "path": "nodes/0-262144-5af2f5ce18a60fa99ad6ab8e19add6ed.parquet",
       "id_lo": 0,
       "id_hi": 262144,
-      "rows": 6151,
-      "bytes": 1118661
+      "rows": 6158,
+      "bytes": 1119757
     }
   ],
   "rel_parts": [
     {
-      "path": "relationships/0-262144-0b275abd16738c3e684607ca506c2116.parquet",
+      "path": "relationships/0-262144-9a2a22f5f279409b479551806aa6de61.parquet",
       "id_lo": 0,
       "id_hi": 262144,
-      "rows": 15869,
-      "bytes": 239557
+      "rows": 15890,
+      "bytes": 239831
     }
   ],
-  "bytes_per_node": 181.86652576816778,
-  "bytes_per_rel": 15.095910265297118,
+  "bytes_per_node": 181.83777200389736,
+  "bytes_per_rel": 15.093203272498426,
   "codec": "parquet",
   "indexes": [
     {

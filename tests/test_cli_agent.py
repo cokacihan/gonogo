@@ -1,5 +1,6 @@
 """CLI smoke tests, gtest report parsing, and agent routing on the real F´ graph."""
 import json
+import pytest
 
 from gonogo.agent import Agent
 from gonogo.cli import main
@@ -85,6 +86,36 @@ def test_results_map_subdirectory_executables_to_component():
     assert unmapped == ["CFDP/Checksum::C.One"]
 
 
+@pytest.mark.parametrize("statuses", [("PASSED", "FAILED"), ("FAILED", "PASSED"),
+                                      ("SKIPPED", "ERROR"), ("PASSED", "SKIPPED")])
+def test_duplicate_results_keep_worst_status(statuses):
+    from gonogo.db import results_edges
+    cid = "Svc/X::Test.A"
+    expected = next(s for s in ("FAILED", "ERROR", "SKIPPED") if s in statuses)
+    cases = [{"id": cid, "status": s, "time_s": i} for i, s in enumerate(statuses)]
+    _, edges, unmapped = results_edges({"fprime_commit": "x", "run": {}, "cases": cases}, {cid})
+    assert unmapped == []
+    assert [(e["status"], e["time_s"]) for e in edges] == [(expected, statuses.index(expected))]
+
+
+def test_gate_pending_matches_impact(capsys):
+    from gonogo.db import STORE
+    files = ["--files", "Utils/Types/CircularBuffer.hpp"]
+    assert main(["impact", "--json", *files]) == 0
+    pending = json.loads(capsys.readouterr().out)["go_pending_rerun"]
+    assert pending
+    assert main(["check", "--base", str(STORE), "--head", str(STORE), *files]) == 0
+    assert f"GO today and pending re-run: {len(pending)})" in capsys.readouterr().out
+
+
+def test_suggest_labels_ranked_sites(capsys):
+    assert main(["suggest", "TLC-006", "--json"]) == 0
+    sites = json.loads(capsys.readouterr().out)["cases"][0]["via"]
+    assert len(sites) > 1
+    assert main(["suggest", "TLC-006"]) == 0
+    assert "matched: " + ", ".join(sites) in capsys.readouterr().out
+
+
 def test_diff_of_identical_graphs_is_empty(store_norun):
     from gonogo.db import connect
     from gonogo.diff import check, diff, snapshot
@@ -95,6 +126,7 @@ def test_diff_of_identical_graphs_is_empty(store_norun):
     assert all(not v["new"] for v in d["findings"].values())
     _, md, code = check(a, a, ["Svc/Health/Health.cpp"])
     assert code == 0 and "PASS" in md and "Svc/Health" in md
+    assert "not computed, the head graph has no CI results" in md
 
 
 def test_mcp_server_tools(store_run):

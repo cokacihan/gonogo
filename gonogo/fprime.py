@@ -183,8 +183,8 @@ def test_citations(comp_dir: Path, repo: Path) -> list[dict]:
             continue
         func = None
         cited: dict[str, set[str]] = defaultdict(set)
-        for ln in f.read_text(encoding="utf-8", errors="replace").splitlines():
-            m = FUNC_DEF.match(ln)
+        for ln, code in _code_lines(f.read_text(encoding="utf-8", errors="replace")):
+            m = FUNC_DEF.match(code)
             if m and m.group(1) not in NOT_FUNCS:
                 func = m.group(1)
             for rid in REQ_MACRO.findall(ln):
@@ -196,27 +196,19 @@ def test_citations(comp_dir: Path, repo: Path) -> list[dict]:
 
 CALL_RE = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 DOC_MACRO = re.compile(r"\b(?:TEST_CASE|COMMENT)\s*\(")  # F´ test-description macros (STest / gtest helpers)
-_STRING = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
+_STRING = re.compile(r'"(?:\\[\s\S]|[^"\\\n])*"|\'(?:\\[\s\S]|[^\'\\\n])*\'')
+_CPP_TOKEN = re.compile(_STRING.pattern + r"|(?P<comment>//[^\n]*|/\*[\s\S]*?(?:\*/|\Z))")
 
 
 def _code_lines(text: str):
-    """Yield (raw line, code without comments/strings) so braces in strings never confuse depth."""
-    in_block = False
-    # split at newlines only, as git and editors number lines (str.splitlines also splits at form feeds etc.)
-    for raw in text.replace("\r\n", "\n").split("\n"):
-        code = _STRING.sub('""', raw)
-        if in_block:
-            if "*/" not in code:
-                yield raw, ""
-                continue
-            code, in_block = code.split("*/", 1)[1], False
-        while "/*" in code:
-            head, tail = code.split("/*", 1)
-            if "*/" in tail:
-                code = head + tail.split("*/", 1)[1]
-            else:
-                code, in_block = head, True
-        yield raw, code.split("//", 1)[0]
+    """Yield comment-free source (with literals) and code with literals masked, preserving line numbers."""
+    def strip_comment(match):
+        token = match.group()
+        return " " + "\n" * token.count("\n") if match.lastgroup == "comment" else token
+
+    source = _CPP_TOKEN.sub(strip_comment, text.replace("\r\n", "\n"))
+    for line in source.split("\n"):
+        yield line, _STRING.sub('""', line)
 
 
 def _doc_words(text: str) -> set[str]:

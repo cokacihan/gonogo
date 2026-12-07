@@ -103,6 +103,27 @@ def test_test_case_citations_follow_helper_calls(tmp_path):
 
 
 # ------------------------------------------------------------------ real dataset vs graph
+@pytest.mark.parametrize("scanner", ["file", "body"])
+def test_comments_do_not_cite_requirements(tmp_path, scanner):
+    _write(tmp_path, "test/Example.cpp", '''
+void Example::run() {
+    // REQUIREMENT("LINE")
+    /* REQUIREMENT("BLOCK") */
+    /* start
+       REQUIREMENT("MULTI")
+    */
+    REQUIREMENT("A"); // REQUIREMENT("B")
+    printf("// not a comment"); REQUIREMENT("C");
+    printf("/* still a string"); REQUIREMENT("D");
+}
+''')
+    if scanner == "file":
+        citations = fprime.test_citations(tmp_path, tmp_path)[0]["cites"]
+    else:
+        citations = fprime.test_code(tmp_path, tmp_path)["functions"]["run"]["cites"]
+    assert set(citations) == {"A", "C", "D"}
+
+
 def _edges(data, t):
     return [e for e in data["edges"] if e["type"] == t]
 
