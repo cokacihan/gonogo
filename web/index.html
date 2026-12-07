@@ -21,8 +21,9 @@
   <main>
     <section class="intro" aria-labelledby="title">
       <h1 id="title">Which F´ requirements are backed by passing tests?</h1>
-      <p class="lede">Every lamp is a component of NASA's F´ flight-software framework. It lights green only when each
-        test that cites a requirement passed in a real CI run. The graph, the verdicts and the Cypher behind them run
+      <p class="lede">Every lamp is a component of NASA's F´ flight-software framework. It lights green only when every
+        requirement of that component is GO: the component's own tests reach its <code>REQUIREMENT()</code> line, all of
+        them passed in a real CI run, and no check is left open. The graph, the verdicts and the Cypher behind them run
         on <a href="https://github.com/relatedb/relate">Relate</a>, compiled to WebAssembly, in this tab.</p>
       <p class="status" id="status" role="status" aria-live="polite">Starting Relate in your browser…</p>
     </section>

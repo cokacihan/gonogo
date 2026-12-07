@@ -21,8 +21,8 @@ your browser; [straight to the HTH-001 example](https://cokacihan.github.io/gono
 <!-- /gonogo:pitch -->
 
 [![The explorer: F´ components as annunciator lamps; Svc/Health opened on HTH-001, which a test cites under the near-miss ID ISF-HTH-001](docs/img/why-hth-001.png)](#in-the-browser)
-<sub>The explorer runs Relate as WebAssembly in the browser: each lamp is an F´ component, green only when every citing
-test passed in CI. Here `HTH-001` is INCOMPLETE because the test cites `ISF-HTH-001`; the call path shows where.
+<sub>The explorer runs Relate as WebAssembly in the browser: each lamp is an F´ component, green only when every one of
+its requirements is GO (its own tests reach the citation, all of them passed in CI, no check left open). Here `HTH-001` is INCOMPLETE because the test cites `ISF-HTH-001`; the call path shows where.
 Open the same view [live](https://cokacihan.github.io/gonogo/?c=Svc/Health&r=HTH-001), or locally at
 `http://localhost:8000/?c=Svc/Health&r=HTH-001` after starting the server under [In the browser](#in-the-browser).</sub>
 
